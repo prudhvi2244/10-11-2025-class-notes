@@ -1,0 +1,199 @@
+/*
+Exception Handling:
+===========================
+Exception:
+********************
+1)Exception is an unwanted or unexpected event which disturbs the normal flow of the program
+  execution.
+2)Whenever an exception occurs the normal flow of the program is disrupted and the
+  program/application terminates abnormally.
+
+What is Abnormal Termination?
+*************************************
+Abnormal Termination means the program is terminated without completing its normal flow of 
+execution.
+
+Exception Handling Keywords:
+*************************************
+1)try
+2)catch
+3)finally
+4)throw
+5)throws
+
+*)Object is the root class of all the Classes in Java.
+*)Throwable is the Parent class of all the Errors and Exceptions in Java.
+*)Error and Exception are the two main sub classes of Throwable class.
+
+Exception Types:
+= =========================
+1)Checked Exception (Compile Time Exception)
+=================================================
+1)Exceptions which are checked at the time of compilation are called Checked Exceptions.
+2)If a method is throwing a checked exception, then the calling method should either handle
+   the exception or declare the exception using throws keyword, otherwise the program will
+   not compile.
+
+
+Examples of Checked Exceptions:
+===========================================
+1)IOException           :  File Handling
+2)SQLException          :  JDBC related exceptions
+3)ClassNotFoundException:  Loading a class
+4)InterruptedException  :  Multithreading related exceptions
+
+
+2)Unchecked Exception (Run Time Exception)
+===============================================
+1)Exceptions which are not checked at the time of compilation are called Unchecked Exceptions.  
+2)If a method is throwing an unchecked exception, then the calling method may handle the
+   exception or may not handle the exception. Even if the calling method does not handle
+   the exception, the program will compile successfully.
+
+Examples of Unchecked Exceptions:
+============================================
+1)ArithmeticException   :  / by zero
+2)NullPointerException  :  Invoking method on null object
+3)ArrayIndexOutOfBoundsException : Accessing invalid index of an array
+4)NumberFormatException : Converting String to Numeric type
+5)ClassCastException    : Invalid Type Casting
+
+*/
+
+class ExceptionDemo1 {
+
+    ExceptionDemo1() {
+        System.out.println("Constructor");
+    }
+
+    void f1() {
+        System.out.println("f1 method-1");
+        int a = 10, b = 0;
+        int c = a / b; // ArithmeticException: / by zero
+        System.out.println("f1 method-2");
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Statement-1");
+        ExceptionDemo1 obj = new ExceptionDemo1();
+        System.out.println("Statement-2");
+        obj.f1();
+        System.out.println("Statement-3");
+    }
+}
+
+
+======================================================================================================
+record EmployeeInfo(long employeeId, String name, String department) {
+}
+
+// The EmployeeInfo record automatically provides:
+// - A constructor with parameters (long employeeId, String name, String department)
+// - Getter methods: employeeId(), name(), department()
+// - equals(), hashCode(), and toString() methods
+// This is a more concise way to define a data carrier class in Java compared to the traditional
+// class definition shown in StudentInfo.java.
+
+
+// Key Differences Compared to StudentInfo.java:
+// 1. Immutability: Records are immutable by default, meaning their fields cannot be changed
+// after creation.
+// 2. Boilerplate Code Reduction: Records automatically generate common methods like
+// constructors and getters, reducing the amount of boilerplate code needed.
+// 3. Conciseness: The syntax for defining a record is more concise and focused on the data
+// it carries, rather than the behavior.
+// 4. No Setters: Records do not have setter methods since they are immutable.
+// 5. Built-in Methods: Records come with built-in implementations of equals(), hashCode(),
+// and toString() methods, which are often manually implemented in traditional classes.
+
+=========================================================================================================================
+
+Date : 10-11-2025
+=======================
+1)record
+2)Regular Expressions
+3)Exception Handling
+
+==================================================
+1)record ( java 16 )
+==========================
+a)class
+b)interface
+c)abstract class
+
+record:
+==============
+1)A record in java is a special kind of class for creating immutable data
+2)Main Advatange is the boiler plate code which is auto generated
+
+class ClassName{
+
+}
+
+syntax to define a record
+==================================
+modifiers record RecordName(instance variables){
+
+}
+
+
+/*
+Regular Expression
+====================
+1)A regular expression is a sequence of characters that forms a search pattern. 
+2)When you search for data in a text, you can use this search pattern to describe what you are
+searching for.
+3)A regular expression can be a single character, or a more complicated pattern.
+4)Regular expressions can be used to perform all types of text search and text replace operations.
+5)In Java, the java.util.regex package provides classes for matching character sequences
+ against patterns specified by regular expressions.
+6)The two main classes in the java.util.regex package are:
+   a)Pattern: A compiled representation of a regular expression.
+   b)Matcher: An engine that performs match operations on a character sequence by interpreting
+   a Pattern.
+
+
+   javap java.util.regex.Pattern
+   javap java.util.regex.Matcher
+
+
+   important methods of Matcher class
+   ==================================
+    1)boolean find(): Attempts to find the next subsequence of the input sequence that matches
+         the pattern.
+    2)int start(): Returns the start index of the previous match.
+    3)int end(): Returns the offset after the last character of the previous match (end+1).
+    4)String group(): Returns the input subsequence matched by the previous match.
+
+Application Areas of Regular Expressions
+=========================================
+1)Input Validation: Regular expressions are commonly used to validate user input, such as
+ email addresses, phone numbers, postal codes, and passwords.
+2)Search and Replace: Regular expressions are used in text editors and IDEs to search for
+ specific patterns and replace them with new text.
+3)Data Extraction: Regular expressions can be used to extract specific data from large text
+ files, such as log files or HTML documents.
+
+*/
+
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+
+class RegExDemo1{
+
+    public static void main(String[] args) {
+        
+        Pattern pattern = Pattern.compile("abc"); // Create a Pattern object
+        Matcher matcher = pattern.matcher("abcdefabc"); // Create a Matcher object
+
+        while(matcher.find()){
+            System.out.println("Start Index: " + matcher.start() + " and End Index " + matcher.end()+" Matched String: " + matcher.group() );
+        }
+
+
+    }
+}
+
+// 1000 lines of code
+
+// 3000 lines : i want to search for all email id's belonging to SRM University
